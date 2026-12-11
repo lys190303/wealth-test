@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>財富壓力測試服務展示</title>
+<meta name="claude:search" content="財富壓力測試服務的互動展示頁。客戶預覽模式可看一頁報告、切換歷史情境、做理解小測驗；理專工作台可編輯持倉、拖動滑桿調整並追蹤下季。風格為白底的銀行財管報告，類似投資組合壓力測試工具。">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--tl:#0f4c5c;--tl2:#e8f2f4;--or:#d9580f;--ink:#1c2a30;--mu:#5b6b72;--ln:#dfe8ea}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:28px 18px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{display:flex;align-items:center;gap:12px;font-size:1.9rem;letter-spacing:.02em;margin:0;color:var(--tl)}
+.mk{width:10px;height:34px;border-radius:5px;background:linear-gradient(var(--or) 50%,var(--tl) 50%)}
+.seg{display:flex;background:var(--tl2);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;padding:8px 18px;border-radius:999px;font:inherit;font-weight:600;color:var(--tl);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--tl);color:#fff}
+h2{font-size:1.3rem;margin:0 0 14px;color:var(--tl)}
+nav{display:flex;gap:6px;margin:22px 0;overflow-x:auto;padding-bottom:4px}
+nav:empty{margin:12px 0}
+nav button{flex:1 0 118px;display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 12px;border:0;border-radius:999px;background:var(--tl2);color:var(--tl);font:inherit;font-weight:600;cursor:pointer}
+nav button .n{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:.85rem}
+nav button.done{background:#cfe3e8}
+nav button[aria-current=step]{background:var(--tl);color:#fff}
+nav button[aria-current=step] .n{background:var(--or);color:#fff}
+.pn{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(15,76,92,.07)}
+.ov{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--tl);font-weight:700;border-bottom:2px solid var(--tl)}
+tr:last-child td{border-bottom:0}
+.ls{color:var(--or);font-weight:700}
+.gd{color:var(--tl);font-weight:700}
+input[type=number],select{font:inherit;padding:6px 10px;border:1px solid #b9cbd0;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=number]{width:104px;text-align:right}
+input:focus,select:focus{border-color:var(--tl);outline:0;box-shadow:0 0 0 3px rgba(15,76,92,.18)}
+input[type=range]{width:100%;accent-color:var(--tl);margin:8px 0 18px}
+label{display:block;font-weight:600}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:0 0 12px;gap:2px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
+.bx{background:var(--tl2);border-radius:14px;padding:14px 16px;border-left:5px solid var(--tl)}
+.st{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0 0 16px}
+.st div{border-radius:16px;padding:14px 18px;background:#fff7f1;border:1px solid #f6d9c6}
+.st span{display:block;color:var(--mu);font-size:.95rem}
+.st b{font-size:2rem;line-height:1.3;color:var(--or)}
+.sheet{border-top:8px solid var(--tl)}
+.sheet h3{font-size:1.05rem;color:var(--tl);margin:24px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--ln)}
+.rt{font-size:1.35rem;font-weight:700;color:var(--tl)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:.92rem;color:var(--mu);margin:6px 0 16px}
+.meta b{color:var(--ink);font-weight:600}
+.hl{font-size:1.15rem;font-weight:600;padding:14px 18px;background:#fff7f1;border-left:5px solid var(--or);border-radius:12px}
+.hl b{color:var(--or);font-size:1.6rem}
+.rb{height:14px;background:#eef3f4;border-radius:999px;margin:6px 0 14px;overflow:hidden}
+.rb i{display:block;height:100%;width:0;background:var(--or);border-radius:999px;transition:width .6s ease}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;color:var(--tl)}
+.tabs .on{background:var(--tl);color:#fff;border-color:var(--tl)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.opt{border:1px solid #b9cbd0;background:#fff;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.opt.ok{background:#e3f4ea;border-color:#2e7d4f}
+.opt.no{background:#fde8e6;border-color:#c0392b}
+.opt:disabled{cursor:default;opacity:1}
+.qi{width:100%;box-sizing:border-box;font:inherit;padding:8px 12px;border:1px solid #b9cbd0;border-radius:10px}
+.nt{margin:0;padding-left:1.3em;font-size:.9rem;color:var(--mu)}
+.a{margin-top:16px;padding:11px 22px;border:0;border-radius:999px;background:var(--or);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.a2{margin-top:8px;padding:6px 14px;border:1px solid var(--tl);border-radius:999px;background:#fff;color:var(--tl);font:inherit;cursor:pointer}
+.fn{font-size:.9rem;margin:12px 0 0;color:var(--mu)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--tl)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="w">
+<header><h1><span class="mk"></span>財富壓力測試服務</h1>
+<div class="seg"><button id="mc" onclick="S.mode='c';go()">客戶預覽</button><button id="mr" onclick="S.mode='r';go()">理專工作台</button></div></header>
+<nav id="nav"></nav><main id="v"></main>
+</div>
+<script>
+const NAMES=['持倉','情境測試','一頁報告','面談與調整','下季追蹤'];
+const LAB={cash:'現金及定存',bond:'債券',etf:'ETF',own:'股票',glb:'基金'};
+const K=Object.keys(LAB),COL=['#0f4c5c','#3b8ea5','#9ecbd6','#e36414','#f4a261'];
+const CF={A:{n:'A 2008 金融海嘯',etf:-.58,own:-.66,glb:-.55,bond:.05,cash:0},B:{n:'B 2020 疫情急殺',etf:-.3,own:-.38,glb:-.34,bond:-.03,cash:0},C:{n:'C 2022 利率急升',etf:-.25,own:-.33,glb:-.25,bond:-.13,cash:0}};
+const S={mode:'c',step:0,h:{cash:200,bond:400,etf:600,own:1100,glb:700},sell:400,toCash:50,q:[100,100,100,100],done:1,ev:false,sc:'A',qz:[null,null,null],qa:['','',''],seen:false};
+const QZ=[{q:'這份報告代表市場一定會這樣跌嗎？',o:['會，一定發生','不一定，這是演練','只要持有就不會跌'],a:1,e:'報告是用歷史情境做的演練，不是預測。'},
+{q:'「損失比例」是什麼意思？',o:['該情境下，組合約少掉的比例','一年後一定會賠的比例','發生這個情境的機率'],a:0,e:'它是假設重演某個情境時，組合少掉的金額占目前總資產的比例。'},
+{q:'「回本需漲」是什麼意思？',o:['跌掉之後，要漲多少才回到原本金額','每年的預期報酬','要等多少年才會回本'],a:0,e:'跌越多，需要漲得越多，例如跌 50% 要漲 100% 才回得去。'}];
+const $=id=>document.getElementById(id);
+const sum=h=>K.reduce((a,k)=>a+h[k],0),f=n=>Math.round(n).toLocaleString('zh-TW'),pc=x=>(x*100).toFixed(1)+'%';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function run(h){const t=sum(h),o={};for(const s in CF){let l=0;K.forEach(k=>l-=h[k]*CF[s][k]);const p=t>0?l/t:0;o[s]={l,p,rem:t-l,up:p<1?1/(1-p)-1:0,fast:h.cash+h.bond*(1+CF[s].bond),own:l>0?-h.own*CF[s].own/l:0}}return o}
+function adjAmt(x){x=Math.min(x,S.h.own);const c=x*S.toCash/100;return{...S.h,own:S.h.own-x,cash:S.h.cash+c,bond:S.h.bond+x-c}}
+const bar=h=>`<div class="bar">${K.map((k,i)=>`<i style="flex:${h[k]};background:${COL[i]}"></i>`).join('')}</div>`;
+function rep(pro){const h=S.h,t=sum(h);if(t<=0)return '<div class="pn">尚無持倉資料。</div>';
+const R=run(h),X=R[S.sc],fast=h.cash+h.bond,d=new Date(),ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+const det=K.map(k=>{const v=-h[k]*CF[S.sc][k];return `<tr><td>${LAB[k]}</td><td>${f(h[k])}</td><td class="${v>0?'ls':''}">${v>0?'-':v<0?'+':''}${f(Math.abs(v))}</td><td>${X.l>0?pc(v/X.l):'-'}</td></tr>`}).join('');
+const ans=QZ.filter((z,i)=>S.qz[i]===z.a).length,did=S.qz.filter(x=>x!=null).length;
+const quiz=QZ.map((z,i)=>{const c=S.qz[i];return `<div style="margin-bottom:10px"><b>${i+1}. ${z.q}</b><div class="opts">${z.o.map((o,j)=>`<button class="opt ${c==null?'':j==z.a?'ok':j==c?'no':''}" ${c!=null?'disabled':''} onclick="S.qz[${i}]=${j};go()">${o}</button>`).join('')}</div>${c!=null?`<p class="fn" style="margin:0">${c==z.a?'答對了。':'再想想。'}${z.e}</p>`:''}</div>`}).join('');
+const qs=S.qa.filter(x=>x.trim()).map(esc);
+return `<div class="pn sheet"><div class="rt">每季財富壓力測試報告</div>
+<div class="meta"><span>客戶編號 <b>000001（示範）</b></span><span>資料截止日 <b>${ds}</b></span><span>負責理專 <b>示範理專</b></span></div>
+<div class="hl">若重演 2008 年那種下跌，您的組合約少 <b>${pc(R.A.p)}</b>（${f(R.A.l)} 萬）</div>
+<h3>目前持倉</h3>${bar(h)}<div class="ov"><table><tr><th>資產</th><th>金額（萬）</th><th>占比</th></tr>${K.map((k,i)=>`<tr><td><span style="color:${COL[i]}">■</span> ${LAB[k]}</td><td>${f(h[k])}</td><td>${pc(h[k]/t)}</td></tr>`).join('')}<tr><td><b>合計</b></td><td><b>${f(t)}</b></td><td>100%</td></tr></table></div>
+<h3>三個情境結果</h3>${Object.keys(R).map(s=>`<div>${CF[s].n}：損失 ${f(R[s].l)} 萬（${pc(R[s].p)}）</div><div class="rb"><i data-w="${Math.min(100,R[s].p*100)}"></i></div>`).join('')}
+<div class="ov"><table><tr><th>情境</th><th>損失（萬）</th><th>損失比例</th><th>剩餘資產</th><th>回本需漲</th></tr>${Object.keys(R).map(s=>`<tr><td>${CF[s].n}</td><td class="ls">-${f(R[s].l)}</td><td class="ls">${pc(R[s].p)}</td><td>${f(R[s].rem)}</td><td>+${pc(R[s].up)}</td></tr>`).join('')}</table></div>
+<h3>情境明細</h3><div class="tabs">${Object.keys(CF).map(s=>`<button class="${s==S.sc?'on':''}" onclick="S.sc='${s}';go()">${CF[s].n}</button>`).join('')}</div>
+<div class="ov"><table><tr><th>資產</th><th>金額（萬）</th><th>損失（萬）</th><th>占總損失</th></tr>${det}</table></div>
+<h3>觀察重點</h3><div class="g"><div class="bx"><b>觀察一</b><br>股票占資產 ${pc(h.own/t)}，在情境 A 造成約 ${pc(R.A.own)} 的虧損。</div>
+<div class="bx"><b>觀察二</b><br>現金加債券共 ${f(fast)} 萬，占資產 ${pc(fast/t)}。情境 C 下債券也會下跌，現金加債券剩 ${f(R.C.fast)} 萬。</div></div>
+<h3>怎麼看這份報告</h3><div class="g"><div class="bx"><b>損失比例</b><br>該情境下，組合少掉的金額占目前總資產的比例。</div><div class="bx"><b>回本需漲</b><br>跌掉之後，要再漲多少才回到原本金額。跌越多，要漲得越多。</div><div class="bx"><b>現金加債券</b><br>短時間內最容易動用的資金，但債券在某些情境也會下跌。</div></div>
+<h3>面談前小測驗與想問的問題</h3>${quiz}<div class="g">${[0,1,2].map(i=>`<input type="text" class="qi" placeholder="想問理專的問題 ${i+1}" value="${esc(S.qa[i])}" oninput="S.qa[${i}]=this.value" aria-label="想問理專的問題 ${i+1}">`).join('')}</div>
+${pro?`<h3>理專專用</h3><div class="g"><div class="bx"><b>建議調整</b><br>股票降低 ${f(Math.min(S.sell,h.own))} 萬，所得轉現金及債券，賣出節奏依個別情況調整。</div><div class="bx"><b>客戶預習紀錄</b><br>已開啟預覽：${S.seen?'是':'否'}。自測答對 ${ans} 題，已作答 ${did} 題。想問的問題：${qs.length?qs.join('；'):'尚無'}。</div></div>`:''}
+<h3>重要說明</h3><ol class="nt"><li>本報告是依假設情境的演練，不是預測，不代表未來一定發生。</li><li>情境損失依歷史重放與假設係數計算，實際結果可能不同。</li><li>僅涵蓋本行可取得或客戶提供的資產，不代表全部財富狀況。</li><li>未計入交易成本、稅負與匯率變動。</li><li>資料截止日之後的市場變動未反映。</li></ol></div>`}
+function v0(){const t=sum(S.h);return `<h2>持倉</h2><div class="pn">${bar(S.h)}<div class="ov"><table><tr><th>資產</th><th>金額（萬）</th><th>占比</th></tr>${K.map((k,i)=>`<tr><td><span style="color:${COL[i]}">■</span> ${LAB[k]}</td><td><input type="number" min="0" step="50" value="${S.h[k]}" aria-label="${LAB[k]}" onchange="S.h.${k}=Math.max(0,+this.value||0);go()"></td><td>${t>0?pc(S.h[k]/t):'-'}</td></tr>`).join('')}<tr><td><b>合計</b></td><td><b>${f(t)}</b></td><td>100%</td></tr></table></div></div>`}
+function v1(){const R=run(S.h);return `<h2>情境測試</h2><div class="st">${Object.keys(R).map(s=>`<div><span>${CF[s].n}</span><b>-${pc(R[s].p)}</b></div>`).join('')}</div><div class="pn ov"><table><tr><th>情境</th><th>損失（萬）</th><th>損失比例</th><th>剩餘資產</th><th>回本需漲</th><th>現金加債券</th></tr>${Object.keys(R).map(s=>{const x=R[s];return `<tr><td>${CF[s].n}</td><td class="ls">-${f(x.l)}</td><td class="ls">${pc(x.p)}</td><td>${f(x.rem)}</td><td>+${pc(x.up)}</td><td>${f(x.fast)}</td></tr>`}).join('')}</table></div>
+<p class="fn">回本需漲 = 1 ÷（1 − 損失比例）− 1</p>
+<details class="pn"><summary>看衝擊係數（假設值）</summary><div class="ov"><table><tr><th>資產</th>${Object.keys(CF).map(s=>`<th>${CF[s].n}</th>`).join('')}</tr>${K.map(k=>`<tr><td>${LAB[k]}</td>${Object.keys(CF).map(s=>`<td>${CF[s][k]>0?'+':''}${Math.round(CF[s][k]*100)}%</td>`).join('')}</tr>`).join('')}</table></div><p class="fn">ETF、基金參考歷史跌幅；股票為個股，波動大於大盤，假設為大盤跌幅的 1.1 到 1.4 倍；情境 B 的債券為假設值。</p></details>`}
+function resH(){const a=adjAmt(S.sell),B=run(S.h),A=run(a);return `<div class="ov"><table><tr><th>資產</th><th>調整前</th><th>調整後</th></tr>${K.map(k=>`<tr><td>${LAB[k]}</td><td>${f(S.h[k])}</td><td>${f(a[k])}</td></tr>`).join('')}</table></div>
+<div class="ov" style="margin-top:12px"><table><tr><th>情境</th><th>調整前損失</th><th>調整後損失</th><th>調整後比例</th><th>少虧</th><th>現金加債券</th></tr>${Object.keys(A).map(s=>`<tr><td>${CF[s].n}</td><td class="ls">-${f(B[s].l)}</td><td class="ls">-${f(A[s].l)}</td><td>${pc(A[s].p)}</td><td class="gd">${f(B[s].l-A[s].l)} 萬</td><td>${f(A[s].fast)}</td></tr>`).join('')}</table></div><p class="fn">以上為賣出全部完成後的目標配置。</p>`}
+function v3(){return `<h2>面談與調整</h2><div class="pn"><label>賣出股票：<b id="sv">${f(S.sell)}</b> 萬<input type="range" id="sl" min="0" max="${S.h.own}" step="50" value="${S.sell}"></label>
+<label>賣出所得轉現金：<b id="cv">${S.toCash}</b>%，其餘轉債券<input type="range" id="cl" min="0" max="100" step="10" value="${S.toCash}"></label><div id="res">${resH()}</div></div>`}
+function evenQ(){const t=Math.min(S.sell,S.h.own),q=Math.round(t/4);S.q=[q,q,q,t-3*q];go()}
+function v4(){const tg=Math.min(S.sell,S.h.own),tot=S.q.reduce((x,y)=>x+y,0),d=tg-tot,sold=S.q.slice(0,S.done).reduce((x,y)=>x+y,0),a=adjAmt(sold),B=run(S.h),A=run(a);let ev='';
+if(S.ev){const p={...a,etf:a.etf*.76,own:a.own*.7,glb:a.glb*.95},P=run(p);ev=`<div class="bx" style="margin-top:12px"><b>急跌事件後，用最新持倉重算</b><br>總資產 ${f(sum(a))} → ${f(sum(p))} 萬。情境 A 損失 -${f(A.A.l)}（${pc(A.A.p)}）→ -${f(P.A.l)}（${pc(P.A.p)}）。舊報告高估 ${f(A.A.l-P.A.l)} 萬，所以事件後要重算。<br><small>示意：ETF -24%、股票 -30%、基金 -5%。</small></div>`}
+return `<h2>下季追蹤</h2><div class="pn"><label>目前已完成到第 <select onchange="S.done=+this.value;go()">${[0,1,2,3,4].map(i=>`<option value="${i}" ${i==S.done?'selected':''}>${i}</option>`).join('')}</select> 季，累計已賣出 ${f(sold)} 萬（目標 ${f(tg)} 萬）</label>
+<div class="ov" style="margin-top:10px"><table><tr><th>情境</th><th>上季（調整前）</th><th>這季（依已賣出金額）</th><th>改善</th></tr>${Object.keys(A).map(s=>`<tr><td>${CF[s].n}</td><td>${pc(B[s].p)}</td><td>${pc(A[s].p)}</td><td class="gd">少 ${pc(B[s].p-A[s].p)}</td></tr>`).join('')}</table></div></div>
+<div class="g"><div class="bx"><b>賣出進度</b><br>每季金額與季數可依個別情況調整，填 0 代表該季不賣。<br>${S.q.map((v,i)=>`第 ${i+1} 季 <input type="number" min="0" step="10" value="${v}" aria-label="第 ${i+1} 季賣出" onchange="S.q[${i}]=Math.max(0,+this.value||0);go()"> 萬`).join('　')}<br>預計合計 ${f(tot)} 萬，${d==0?'與目標相同':d>0?'距離目標還差 '+f(d)+' 萬':'比目標多 '+f(-d)+' 萬'}。<br><button class="a2" onclick="evenQ()">依目標平均分配</button></div>
+<div class="bx"><b>下季追蹤事項</b><br>股票賣出是否按進度、現金加債券是否維持在 ${f(a.cash+a.bond)} 萬左右、客戶的投資目標與風險承受度有沒有變。</div></div>
+<button class="a" onclick="S.ev=!S.ev;go()">${S.ev?'收起事件重算':'模擬急跌事件並重算'}</button>${ev}`}
+const V=[v0,v1,()=>`<h2>一頁報告</h2>${rep(true)}`,v3,v4];
+function go(n){if(n!=null)S.step=n;if(S.mode=='c')S.seen=true;if(S.mode=='r'&&S.step==3)S.sell=Math.min(S.sell,S.h.own);
+$('mc').setAttribute('aria-pressed',S.mode=='c');$('mr').setAttribute('aria-pressed',S.mode=='r');
+$('nav').innerHTML=S.mode=='r'?NAMES.map((t,i)=>`<button class="${i<S.step?'done':''}" ${i==S.step?'aria-current="step"':''} onclick="go(${i})"><span class="n">${i+1}</span><span>${t}</span></button>`).join(''):'';
+$('v').innerHTML=S.mode=='c'?rep(false):V[S.step]();
+requestAnimationFrame(()=>document.querySelectorAll('.rb i').forEach(e=>e.style.width=e.dataset.w+'%'));
+if(S.mode=='r'&&S.step==3){const up=()=>{$('sv').textContent=f(S.sell);$('cv').textContent=S.toCash;$('res').innerHTML=resH()};
+$('sl').oninput=e=>{S.sell=+e.target.value;up()};
+$('cl').oninput=e=>{S.toCash=+e.target.value;up()}}}
+go(0);
+</script></body></html>
